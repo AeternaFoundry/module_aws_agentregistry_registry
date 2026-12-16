@@ -2,6 +2,10 @@ output "agentregistry_registries_approval_configuration" {
   description = "Map of approval_configuration values across all agentregistry_registries, keyed the same as var.agentregistry_registries except keys with no approval_configuration are omitted"
   value       = { for k, v in aws_agentregistry_registry.agentregistry_registries : k => v.approval_configuration if v.approval_configuration != null && length(v.approval_configuration) > 0 }
 }
+output "agentregistry_registries_auto_detection_configuration" {
+  description = "Map of auto_detection_configuration values across all agentregistry_registries, keyed the same as var.agentregistry_registries except keys with no auto_detection_configuration are omitted"
+  value       = { for k, v in aws_agentregistry_registry.agentregistry_registries : k => v.auto_detection_configuration if v.auto_detection_configuration != null && length(v.auto_detection_configuration) > 0 }
+}
 output "agentregistry_registries_description" {
   description = "Map of description values across all agentregistry_registries, keyed the same as var.agentregistry_registries except keys with no description are omitted"
   value       = { for k, v in aws_agentregistry_registry.agentregistry_registries : k => v.description if v.description != null && length(v.description) > 0 }
@@ -9,6 +13,10 @@ output "agentregistry_registries_description" {
 output "agentregistry_registries_discovery_configuration" {
   description = "Map of discovery_configuration values across all agentregistry_registries, keyed the same as var.agentregistry_registries except keys with no discovery_configuration are omitted"
   value       = { for k, v in aws_agentregistry_registry.agentregistry_registries : k => v.discovery_configuration if v.discovery_configuration != null && length(v.discovery_configuration) > 0 }
+}
+output "agentregistry_registries_encryption_configuration" {
+  description = "Map of encryption_configuration values across all agentregistry_registries, keyed the same as var.agentregistry_registries except keys with no encryption_configuration are omitted"
+  value       = { for k, v in aws_agentregistry_registry.agentregistry_registries : k => v.encryption_configuration if v.encryption_configuration != null && length(v.encryption_configuration) > 0 }
 }
 output "agentregistry_registries_name" {
   description = "Map of name values across all agentregistry_registries, keyed the same as var.agentregistry_registries except keys with no name are omitted"

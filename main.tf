@@ -13,6 +13,14 @@ resource "aws_agentregistry_registry" "agentregistry_registries" {
     }
   }
 
+  dynamic "auto_detection_configuration" {
+    for_each = each.value.auto_detection_configuration != null ? each.value.auto_detection_configuration : []
+    content {
+      enabled = auto_detection_configuration.value.enabled
+      scope   = auto_detection_configuration.value.scope
+    }
+  }
+
   dynamic "discovery_configuration" {
     for_each = each.value.discovery_configuration != null ? each.value.discovery_configuration : []
     content {
@@ -46,11 +54,68 @@ resource "aws_agentregistry_registry" "agentregistry_registries" {
                 }
               }
               discovery_url = custom_jwt_authorizer.value.discovery_url
+              dynamic "private_endpoint" {
+                for_each = custom_jwt_authorizer.value.private_endpoint != null ? custom_jwt_authorizer.value.private_endpoint : []
+                content {
+                  dynamic "managed_vpc_resource" {
+                    for_each = private_endpoint.value.managed_vpc_resource != null ? private_endpoint.value.managed_vpc_resource : []
+                    content {
+                      endpoint_ip_address_type = managed_vpc_resource.value.endpoint_ip_address_type
+                      routing_domain           = managed_vpc_resource.value.routing_domain
+                      security_group_ids       = managed_vpc_resource.value.security_group_ids
+                      subnet_ids               = managed_vpc_resource.value.subnet_ids
+                      tags                     = managed_vpc_resource.value.tags
+                      vpc_identifier           = managed_vpc_resource.value.vpc_identifier
+                    }
+                  }
+                  dynamic "self_managed_lattice_resource" {
+                    for_each = private_endpoint.value.self_managed_lattice_resource != null ? private_endpoint.value.self_managed_lattice_resource : []
+                    content {
+                      resource_configuration_identifier = self_managed_lattice_resource.value.resource_configuration_identifier
+                    }
+                  }
+                }
+              }
+              dynamic "private_endpoint_override" {
+                for_each = custom_jwt_authorizer.value.private_endpoint_override != null ? custom_jwt_authorizer.value.private_endpoint_override : []
+                content {
+                  domain = private_endpoint_override.value.domain
+                  dynamic "private_endpoint" {
+                    for_each = private_endpoint_override.value.private_endpoint != null ? private_endpoint_override.value.private_endpoint : []
+                    content {
+                      dynamic "managed_vpc_resource" {
+                        for_each = private_endpoint.value.managed_vpc_resource != null ? private_endpoint.value.managed_vpc_resource : []
+                        content {
+                          endpoint_ip_address_type = managed_vpc_resource.value.endpoint_ip_address_type
+                          routing_domain           = managed_vpc_resource.value.routing_domain
+                          security_group_ids       = managed_vpc_resource.value.security_group_ids
+                          subnet_ids               = managed_vpc_resource.value.subnet_ids
+                          tags                     = managed_vpc_resource.value.tags
+                          vpc_identifier           = managed_vpc_resource.value.vpc_identifier
+                        }
+                      }
+                      dynamic "self_managed_lattice_resource" {
+                        for_each = private_endpoint.value.self_managed_lattice_resource != null ? private_endpoint.value.self_managed_lattice_resource : []
+                        content {
+                          resource_configuration_identifier = self_managed_lattice_resource.value.resource_configuration_identifier
+                        }
+                      }
+                    }
+                  }
+                }
+              }
             }
           }
         }
       }
       authorizer_type = discovery_configuration.value.authorizer_type
+    }
+  }
+
+  dynamic "encryption_configuration" {
+    for_each = each.value.encryption_configuration != null ? each.value.encryption_configuration : []
+    content {
+      kms_key_arn = encryption_configuration.value.kms_key_arn
     }
   }
 
